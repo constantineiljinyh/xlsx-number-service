@@ -1,0 +1,11 @@
+services:
+  xlsx-number-service:
+    image: xlsx-number-service:latest
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./samples:/data:ro
+    environment:
+      JAVA_OPTS: "-XX:MaxRAMPercentage=75"
+    restart: unless-stopped
